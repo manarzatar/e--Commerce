@@ -1,0 +1,48 @@
+@if(isLoading){
+    <div class="text-center font mt-6">
+  <div class="loader"></div>
+    </div>
+   
+}@else{
+   <div  class="my-16 flex flex-wrap items-center">
+
+    <div class="w-full  lg:w-1/4 text-center p-2">
+        <owl-carousel-o [options]="customOptions">
+    @for (src of Product?.images; track $index) {
+      <ng-template carouselSlide [id]="'slide' + $index">
+        <img [src]="src" >
+      </ng-template>
+    }
+        </owl-carousel-o>
+    </div>
+
+  <div class="w-full  lg:w-3/4 p-2">
+        <h2 class="text-4xl font-light  text-black/80 capitalize mb-4">{{Product?.title}}</h2>
+        <p  class="text-gray-500  mb-10">{{Product?.description}}</p>
+        <span>{{Product?.category?.name}}</span>
+        <div  class="flex justify-between items-center">
+            <span>{{Product?.price}}</span>
+            <span><i class="fa-regular fa-star  text-yellow-400"></i><span  class="text-black/50">{{Product?.ratingsAverage}}</span></span>
+        </div>
+
+        <div class="flex items-center gap-3 mt-5">
+  <button 
+    (click)="toggleFavorite()" 
+    [class.text-red-500]="isFavorite" 
+    class="text-gray-400 text-3xl transition-all duration-300 hover:scale-125">
+    <i class="fa-solid" [ngClass]="isFavorite ? 'fa-heart' : 'fa-heart'"></i>
+  
+  </button>
+
+  <span class="text-gray-600 text-lg" *ngIf="isFavorite">
+    Add to Favorite
+  </span>
+</div>
+
+
+    </div>
+
+   
+
+</div>
+}

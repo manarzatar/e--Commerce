@@ -1,0 +1,59 @@
+<div class="h-auto left-0 z-[9999]">
+  <div
+    ngIf="showSearch"
+    class="w-full shadow-md p-3 sm:p-4 flex items-center justify-center animate-slide-down z-[9998]"
+  >
+    <div
+      class="w-[95%] sm:w-5/6 md:w-3/4 flex items-center rounded-full 
+             px-3 sm:px-5 py-1 sm:py-2 
+             focus-within:shadow-[0_0_10px_2px_rgba(34,197,94,0.4)] 
+             transition-all duration-300 bg-gray-100"
+    >
+      <i class="fa-solid fa-magnifying-glass text-gray-500 text-sm sm:text-base mr-2 sm:mr-3 hover:text-main"></i>
+      <input
+        type="text"
+        [(ngModel)]="term"
+        placeholder="Search for products..."
+        class="flex-1 bg-transparent text-gray-700 text-sm sm:text-lg 
+               outline-none focus:outline-none focus:ring-0 focus:border-0 border-none ring-0 
+               focus-visible:outline-none focus-visible:ring-0"
+        style="outline: none !important; box-shadow: none !important; border: none !important;"
+      />
+    </div>
+  </div>
+</div>
+
+
+
+
+
+@if(isLoading){
+    <div class="text-center font mt-6">
+  <div class="loader"></div>
+    </div>
+
+}@else{
+  <owl-carousel-o [options]="customOptions">
+
+    @for (category of categories; track category._id) {
+      <ng-template carouselSlide [id]="category._id">
+        <div  class="">
+          <img class="h-40 object-cover object-top"   [src]="category.image" [alt]="category.name" [title]="category.name">
+          <p>{{category.name}}</p>
+        </div>
+      </ng-template>
+    }
+
+</owl-carousel-o>
+
+<div  class="grid  grid-cols-1  sm:grid-cols-2  md:grid-cols-3  lg:grid-cols-4  xl:grid-cols-6  gap-4">
+
+
+
+  @for (product of products | test : term ; track $index){
+    <app-product-cart [product] = "product" ></app-product-cart>
+}
+
+
+</div>
+}

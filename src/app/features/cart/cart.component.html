@@ -1,0 +1,180 @@
+<div  class="my-5">
+    @if(isLoading){
+        <div class="text-center font mt-6">
+           <div class="loader"></div>
+        </div>
+
+    }@else {
+        <div class="bg-gray-50 rounded p-4">
+
+  <h1 class="text-gray-700 font-semibold text-4xl pb-2">Shop Cart :</h1>
+  <span class="text-main font-medium capitalize block mb-4">
+    total cart price {{ cartData?.data?.totalCartPrice }}
+  </span>
+
+  
+  @if (cartData?.data?.products?.length === 0) {
+    <div
+      class="flex flex-col items-center justify-center py-10 text-white rounded-2xl shadow-lg animate-fadeIn bg-gradient-to-r from-green-500 via-green-400 to-green-500 bg-[length:200%_200%] animate-bgMove"
+    >
+      <i class="fa-solid fa-cart-shopping text-6xl text-white/80 mb-4 animate-bounce"></i>
+      <p class="text-2xl font-semibold">Your cart is empty</p>
+      <p class="text-sm text-white/90 mb-4">
+        Start adding some items to see them here!
+      </p>
+      <button
+        (click)="goHome()"
+        class="bg-white text-green-600 font-medium px-4 py-2 rounded-full shadow cursor-pointer hover:scale-105 transition-transform"
+      >
+        Go Shopping 🛍️
+      </button>
+    </div>
+  }
+  
+  @else {
+    @for (product of cartData?.data?.products; track $index; let i = $index) {
+      <div class="flex mb-5">
+        <div class="p-0 md:px-2 w-1/12">
+          <img [src]="product.product.imageCover" alt="" />
+        </div>
+        <div class="p-0 md:px-2 w-11/12 flex justify-between items-center">
+          <div class="space-y-1">
+            <p>{{ product.product.title }}</p>
+            <span class="text-main block">Price {{ product.price }}</span>
+            <button
+              (click)="deleteProduct(product.product._id)"
+              class="flex gap-2 p-0 items-center"
+            >
+              <i class="fa-regular fa-trash-can"></i>
+              <span>Remove</span>
+            </button>
+          </div>
+
+          <div class="space-x-1">
+            <button
+              [disabled]="updateLoading && currentIndex == i"
+              (click)="updateProductCount(product.product._id, product.count + 1, i)"
+              class="size-8 cursor-pointer rounded border-2 border-main inline-flex justify-center items-center"
+            >
+              @if (updateLoading && currentIndex == i) {
+                <span class="loader-dot"></span>
+              } @else {
+                <i class="fa-solid fa-sm fa-plus"></i>
+              }
+            </button>
+
+            <span>{{ product.count }}</span>
+
+            <button
+              [disabled]="updateLoading && currentIndex == i"
+              (click)="updateProductCount(product.product._id, product.count - 1, i)"
+              class="size-8 cursor-pointer rounded border-2 border-main inline-flex justify-center items-center"
+            >
+              @if (updateLoading && currentIndex == i) {
+                <span class="loader-dot"></span>
+              } @else {
+                <i class="fa-solid fa-sm fa-minus"></i>
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (cartData?.numOfCartItems) {
+    <div class="flex flex-wrap justify-center gap-4 mt-4">
+  <button
+    (click)="clearCart()"
+    class="rounded-lg text-white px-6 py-3 bg-red-600 cursor-pointer 
+           hover:scale-105 active:scale-95 transition-transform duration-300 
+           w-full sm:w-40 shadow-md"
+  >
+    Clear Cart
+  </button>
+
+<button
+    (click)="isAddressFormOpen = true"
+    class="rounded-lg bg-green-600 text-white px-6 py-3 cursor-pointer 
+           hover:scale-105 active:scale-95 transition-transform duration-300 
+           w-full sm:w-40 shadow-md flex items-center justify-center gap-2 "
+  >
+    <span class="text">Pay Now</span>
+    <div class="coin w-5 h-5 bg-yellow-400 rounded-full"></div>
+  </button>
+</div>
+
+
+
+    }
+  }
+</div>
+}
+</div>
+
+
+
+<div [class.!flex]="isAddressFormOpen" class="hidden fixed inset-0 bg-black/70   justify-center items-center">
+  <form  (ngSubmit)="checkoutSession()"   [formGroup]="addressForm"  class="max-w-3/4 w-96 bg-main/90 p-4 rounded">
+    <h2 class="mb-3 text-white text-3xl">Address Form</h2>
+
+    <div class="relative z-0 w-full mb-5 group">
+  <input  formControlName="details"
+    type="text" 
+    name="floating_details" 
+    id="floating_details" 
+    class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-white appearance-none focus:outline-none focus:ring-0 focus:border-white peer" 
+    placeholder=" " 
+    required 
+  />
+  <label 
+    for="floating_details" 
+    class="absolute text-sm text-white duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+    Details
+  </label>
+</div>
+
+<div class="relative z-0 w-full mb-5 group">
+  <input  formControlName="city"
+    type="text" 
+    name="floating_city" 
+    id="floating_city" 
+    class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-white appearance-none focus:outline-none focus:ring-0 focus:border-white peer" 
+    placeholder=" " 
+    required 
+  />
+  <label 
+    for="floating_city" 
+    class="absolute text-sm text-white duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+    City
+  </label>
+</div>
+
+<div class="relative z-0 w-full mb-5 group">
+  <input  formControlName="phone"
+    type="tel" 
+    name="floating_phone" 
+    id="floating_phone" 
+    class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-white appearance-none focus:outline-none focus:ring-0 focus:border-white peer" 
+    placeholder=" " 
+    required 
+  />
+  <label 
+    for="floating_phone" 
+    class="absolute text-sm text-white duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+    Phone
+  </label>
+</div>
+
+
+<button 
+  type="submit" 
+  class="cursor-pointer text-green-900 bg-white 
+         font-medium rounded-lg text-sm 
+         w-full sm:w-auto px-5 py-2.5 text-center
+         shadow-md hover:shadow-lg transition-transform duration-150
+         active:scale-95 focus:outline-none focus:ring-2 focus:ring-green-300">
+  Submit
+</button>
+
+  </form>
+</div>

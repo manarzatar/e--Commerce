@@ -1,0 +1,80 @@
+<nav class="bg-gray-100  border-gray-200 dark:bg-gray-900">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto px-18 py-4 gap-2 ">
+    <a  routerLink="/home"   class="flex items-center space-x-3 rtl:space-x-reverse ">
+        <img src="" alt=""/>
+        <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white"><i class="fa-solid fa-cart-shopping text-main text-3xl"></i> FreshCart</span>
+    </a>
+    <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-desktop md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-default" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+        </svg>
+    </button>
+    <div class=" hidden  grow w-full items-center desktop:flex justify-between desktop:w-auto   " id="navbar-default">
+      @if(isLogin){
+        <ul class=" font-medium flex flex-col  desktop:p-0 mt-4 border border-gray-100 rounded-desktop  desktop:flex-row desktop:space-x-8 rtl:space-x-reverse desktop:mt-0 desktop:border-0  dark:bg-gray-800 desktop:dark:bg-gray-900 dark:border-gray-700">
+        @for(pages of pages ; track $index){
+        <li>
+          <a  routerLinkActive="text-green-500"   [routerLink]="['/', pages.path]" class="block py-2 px-3 text-white  rounded-sm desktop:bg-transparent desktop:text-gray-800 desktop:p-0 dark:text-white desktop:dark:text-green-500  globl" aria-current="page">{{pages.title}}</a>
+        </li>
+        }
+        
+      </ul>
+      }
+
+      <ul class="ml-auto font-medium flex flex-col  desktop:p-0 mt-4 border border-gray-100 rounded-desktop  desktop:flex-row desktop:space-x-8 rtl:space-x-reverse desktop:mt-0 desktop:border-0  dark:bg-gray-800 desktop:dark:bg-gray-900 dark:border-gray-700">
+         <li class="flex space-x-3 text-xl text-black dark:text-white">
+  <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"
+     class="hover:text-blue-600 transition-colors duration-300">
+    <i class="fa-brands fa-facebook"></i>
+  </a>
+
+  <a href="https://twitter.com" target="_blank" aria-label="Twitter"
+     class="hover:text-sky-500 transition-colors duration-300">
+    <i class="fa-brands fa-twitter"></i>
+  </a>
+
+  <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"
+     class="hover:text-pink-500 transition-colors duration-300">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+
+  <a href="https://www.tiktok.com" target="_blank" aria-label="TikTok"
+     class="hover:text-gray-500 transition-colors duration-300">
+    <i class="fa-brands fa-tiktok"></i>
+  </a>
+
+  <a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn"
+     class="hover:text-blue-700 transition-colors duration-300">
+    <i class="fa-brands fa-linkedin"></i>
+  </a>
+
+  <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"
+     class="hover:text-red-600 transition-colors duration-300">
+    <i class="fa-brands fa-youtube"></i>
+  </a>
+
+  <a href="/cart" aria-label="cart"
+     class="hover:text-green-600 transition-colors duration-300">
+    <i class="fa-solid fa-cart-shopping"></i>
+  </a>
+</li>
+
+        
+        
+        @if (!isLogin) {
+          @for(pages of authPages ; track $index){
+        <li>
+          <a  routerLinkActive="text-green-500" 
+ [routerLink]="['/', pages.path]" class="block py-2 px-3  desktop:text-gray-800 rounded-sm md:bg-transpadesktop:bg-gray-800 md:p-0 dark:text-white md:dark:text-green-500" aria-current="page">{{pages.title}}</a>
+        </li>
+        }
+        }
+
+        @if (isLogin) {<span  class="cursor-pointer"  (click)="logOut()">Logout</span>}
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
